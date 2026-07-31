@@ -1,0 +1,217 @@
+/**
+ * Design tokens this library’s components are built on. Import this once
+ * (e.g. in your app’s entry CSS) alongside Tailwind — the components use
+ * these `--ds-*` custom properties directly (some via inline styles, most
+ * via Tailwind utilities that reference them), so without this file colors
+ * will fall back to browser defaults instead of the intended palette.
+ *
+ * Toggle dark mode by setting `data-theme="dark"` on any ancestor element
+ * (typically <html> or <body>) — every token flips automatically. This is
+ * the same convention the bundled `ThemeToggle` component uses.
+ *
+ * Want your own palette instead? Override any of the --ds-primary-*/
+ * --ds-secondary-*/--ds-accent-* values after importing this file — nothing
+ * else needs to change.
+ *
+ * Fonts: the typography tokens below name Playfair Display, Spectral,
+ * Inter, JetBrains Mono, Caveat, Dancing Script, and Great Vibes, but this
+ * file deliberately doesn’t load them itself here — pulling in a
+ * cross-origin font that way is a known bundler-ordering headache (has to
+ * precede every other rule, including your own build tool’s injected CSS)
+ * and blocks rendering longer than a <link> tag does. Add them via <link>
+ * in your HTML <head> instead — see this repo’s index.html for the exact
+ * Google Fonts URLs used. Everything still renders with the system-font
+ * fallbacks in each --ds-font-* stack if you skip this.
+ */
+
+/* Wrapped in Tailwind's "base" cascade layer — a plain :root rule here
+   collides with Tailwind v4's own auto-generated :root theme block and
+   gets silently dropped instead of merged (confirmed by inspecting the
+   built CSS: --ds-primary-500 survived inside [data-theme=dark] but
+   vanished from :root until this layer wrapper was added). */
+@layer base {
+:root {
+  /* ---- Primary ---- */
+  --ds-primary-50: #eef4ff;
+  --ds-primary-100: #d9e6ff;
+  --ds-primary-200: #bcd1ff;
+  --ds-primary-300: #8fb2ff;
+  --ds-primary-400: #5c88ff;
+  --ds-primary-500: #3b6af5;
+  --ds-primary-600: #2549d4;
+  --ds-primary-700: #1d38ab;
+  --ds-primary-800: #1d3087;
+  --ds-primary-900: #1d2d69;
+  --ds-primary-950: #111a3f;
+
+  /* ---- Secondary ---- */
+  --ds-secondary-50: #fff8ed;
+  --ds-secondary-100: #ffefd4;
+  --ds-secondary-200: #ffdca8;
+  --ds-secondary-300: #ffc070;
+  --ds-secondary-400: #ff9d38;
+  --ds-secondary-500: #f77f0e;
+  --ds-secondary-600: #db6204;
+  --ds-secondary-700: #b54607;
+  --ds-secondary-800: #93360d;
+  --ds-secondary-900: #782d0e;
+  --ds-secondary-950: #401402;
+
+  /* ---- Accent ---- */
+  --ds-accent-50: #eaf7ef;
+  --ds-accent-100: #cdeeda;
+  --ds-accent-200: #9cdcb8;
+  --ds-accent-300: #66c494;
+  --ds-accent-400: #3aa877;
+  --ds-accent-500: #218a5e;
+  --ds-accent-600: #186e4c;
+  --ds-accent-700: #14573e;
+  --ds-accent-800: #124533;
+  --ds-accent-900: #0f392b;
+  --ds-accent-950: #082018;
+
+  /* ---- Neutrals ---- */
+  --ds-neutral-0: #ffffff;
+  --ds-neutral-50: #f8f9fc;
+  --ds-neutral-100: #f0f2f7;
+  --ds-neutral-200: #e3e6ef;
+  --ds-neutral-300: #c9cedc;
+  --ds-neutral-400: #a8b0c5;
+  --ds-neutral-500: #848da8;
+  --ds-neutral-600: #646d87;
+  --ds-neutral-700: #4d546b;
+  --ds-neutral-800: #353b4d;
+  --ds-neutral-900: #232836;
+  --ds-neutral-950: #15181f;
+
+  /* ---- Semantic ---- */
+  --ds-success: #16a34a;
+  --ds-success-bg: #dcfce7;
+  --ds-warning: #eab308;
+  --ds-warning-bg: #fef9c3;
+  --ds-error: #dc2626;
+  --ds-error-bg: #fee2e2;
+  --ds-info: #2563eb;
+  --ds-info-bg: #dbeafe;
+
+  /* ---- Surface / text / border (light) ---- */
+  --ds-bg: var(--ds-neutral-0);
+  --ds-bg-secondary: var(--ds-neutral-50);
+  --ds-bg-tertiary: var(--ds-neutral-100);
+  --ds-surface: var(--ds-neutral-0);
+  --ds-surface-2: var(--ds-neutral-50);
+  --ds-text: var(--ds-neutral-900);
+  --ds-text-secondary: var(--ds-neutral-700);
+  --ds-text-tertiary: var(--ds-neutral-500);
+  --ds-border: var(--ds-neutral-200);
+  --ds-border-strong: var(--ds-neutral-300);
+
+  /* ---- Shadows (light) ---- */
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ds-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --ds-shadow-lg: 0 8px 32px rgba(26, 32, 80, 0.12), 0 4px 8px rgba(26, 32, 80, 0.05);
+
+  /* ---- Typography ---- */
+  --ds-font-display: 'Playfair Display', Georgia, serif;
+  --ds-font-heading: 'Spectral', Georgia, serif;
+  --ds-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  --ds-font-size-xs: 0.75rem;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-base: 1rem;
+  --ds-font-size-lg: 1.125rem;
+  --ds-font-size-xl: 1.25rem;
+  --ds-font-size-2xl: 1.5rem;
+  --ds-font-size-3xl: 1.875rem;
+  --ds-font-size-4xl: 2.25rem;
+  --ds-font-size-5xl: 3rem;
+
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+
+  --ds-line-height-normal: 1.55;
+  --ds-line-height-relaxed: 1.75;
+
+  /* ---- Spacing ---- */
+  --ds-space-2: 0.5rem;
+  --ds-space-4: 1rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-12: 3rem;
+
+  /* ---- Radius ---- */
+  --ds-radius-sm: 0.2rem;
+  --ds-radius-md: 0.35rem;
+  --ds-radius-lg: 0.5rem;
+  --ds-radius-full: 9999px;
+
+  --ds-transition-fast: 150ms ease;
+  --ds-transition-base: 250ms ease;
+
+  /* AstronomyHero’s background scatter dots: slate gray in light mode,
+     matching the constellation stars’ yellow in dark mode. */
+  --astronomy-dot-color: #94a3b8;
+}
+
+/* =====================================================================
+   Accent bridge (see useClubAccent.js) — that hook sets
+   --club-accent-light/-dark inline per hero; this picks the right one per
+   color scheme. Unified mode is then a single-variable swap.
+
+   Must be a universal selector, NOT :root — --club-accent-light/-dark are
+   only ever declared inline on each hero’s own element, never at :root, so
+   substitution has to happen locally per-element.
+   ===================================================================== */
+* {
+  --club-accent: var(--club-accent-light);
+}
+[data-theme='dark'] * {
+  --club-accent: var(--club-accent-dark);
+}
+
+[data-theme='dark'] {
+  --ds-neutral-0: #15181f;
+  --ds-neutral-50: #1a1e2a;
+  --ds-neutral-100: #232836;
+  --ds-neutral-200: #353b4d;
+  --ds-neutral-300: #4d546b;
+  --ds-neutral-400: #848da8;
+  --ds-neutral-500: #a8b0c5;
+  --ds-neutral-600: #c9cedc;
+  --ds-neutral-700: #e3e6ef;
+  --ds-neutral-800: #f0f2f7;
+  --ds-neutral-900: #f8f9fc;
+  --ds-neutral-950: #ffffff;
+
+  --ds-bg: var(--ds-neutral-0);
+  --ds-bg-secondary: var(--ds-neutral-50);
+  --ds-bg-tertiary: var(--ds-neutral-100);
+  --ds-surface: var(--ds-neutral-50);
+  --ds-surface-2: var(--ds-neutral-100);
+
+  --ds-text: var(--ds-neutral-900);
+  --ds-text-secondary: var(--ds-neutral-700);
+  --ds-text-tertiary: var(--ds-neutral-500);
+
+  --ds-border: var(--ds-neutral-200);
+  --ds-border-strong: var(--ds-neutral-300);
+
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --ds-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --ds-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+
+  --ds-success-bg: #064e3b;
+  --ds-warning-bg: #713f12;
+  --ds-error-bg: #7f1d1d;
+  --ds-info-bg: #1e3a5f;
+
+  --ds-primary-500: #5c88ff;
+  --ds-secondary-500: #ff9d38;
+  --ds-accent-500: #3aa877;
+
+  --astronomy-dot-color: #fde047;
+}
+} /* end @layer base */

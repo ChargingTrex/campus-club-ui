@@ -1,0 +1,14 @@
+@import "./lib/tokens.css";
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-body);
+  transition: background-color var(--ds-transition-base), color var(--ds-transition-base);
+}
+
+code {
+  font-family: var(--ds-font-mono);
+}
