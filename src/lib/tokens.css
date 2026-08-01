@@ -1,34 +1,4 @@
-/**
- * Design tokens this library’s components are built on. Import this once
- * (e.g. in your app’s entry CSS) alongside Tailwind — the components use
- * these `--ds-*` custom properties directly (some via inline styles, most
- * via Tailwind utilities that reference them), so without this file colors
- * will fall back to browser defaults instead of the intended palette.
- *
- * Toggle dark mode by setting `data-theme="dark"` on any ancestor element
- * (typically <html> or <body>) — every token flips automatically. This is
- * the same convention the bundled `ThemeToggle` component uses.
- *
- * Want your own palette instead? Override any of the --ds-primary-*/
- * --ds-secondary-*/--ds-accent-* values after importing this file — nothing
- * else needs to change.
- *
- * Fonts: the typography tokens below name Playfair Display, Spectral,
- * Inter, JetBrains Mono, Caveat, Dancing Script, and Great Vibes, but this
- * file deliberately doesn’t load them itself here — pulling in a
- * cross-origin font that way is a known bundler-ordering headache (has to
- * precede every other rule, including your own build tool’s injected CSS)
- * and blocks rendering longer than a <link> tag does. Add them via <link>
- * in your HTML <head> instead — see this repo’s index.html for the exact
- * Google Fonts URLs used. Everything still renders with the system-font
- * fallbacks in each --ds-font-* stack if you skip this.
- */
-
-/* Wrapped in Tailwind's "base" cascade layer — a plain :root rule here
-   collides with Tailwind v4's own auto-generated :root theme block and
-   gets silently dropped instead of merged (confirmed by inspecting the
-   built CSS: --ds-primary-500 survived inside [data-theme=dark] but
-   vanished from :root until this layer wrapper was added). */
+/* Design tokens. See README for usage/override docs. */
 @layer base {
 :root {
   /* ---- Primary ---- */

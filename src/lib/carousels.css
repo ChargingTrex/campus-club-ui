@@ -1,0 +1,217 @@
+/* CSS for ImageCarousel, CoverflowCarousel, StackCarousel. Import this
+   alongside tokens.css — the carousel components use these class names
+   directly (not Tailwind utilities), and CoverflowCarousel/StackCarousel
+   specifically depend on .{name}-carousel__viewport's position:relative +
+   fixed height to contain their absolutely-positioned card elements. */
+
+@layer base {
+
+.image-carousel {
+  margin: 1.5rem 0;
+}
+.image-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-bg-tertiary);
+}
+.image-carousel__figure {
+  margin: 0;
+  cursor: grab;
+}
+.image-carousel__figure:active {
+  cursor: grabbing;
+}
+.image-carousel__img {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  background: var(--ds-bg-tertiary);
+}
+.image-carousel__caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--ds-text-secondary);
+  text-align: center;
+}
+.image-carousel__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.image-carousel__nav:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+.image-carousel__nav--prev {
+  left: 0.75rem;
+}
+.image-carousel__nav--next {
+  right: 0.75rem;
+}
+.image-carousel__nav--play {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+}
+.image-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.image-carousel__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--ds-neutral-400);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.image-carousel__dot--active {
+  background: var(--ds-primary-500);
+  transform: scale(1.3);
+}
+
+.coverflow-carousel {
+  margin: 1.5rem 0;
+}
+.coverflow-carousel__viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-bg-tertiary);
+}
+.coverflow-carousel__card {
+  position: absolute;
+  width: 320px;
+  height: 220px;
+  margin: 0;
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.coverflow-carousel__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coverflow-carousel__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.4rem 0.75rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.coverflow-carousel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.coverflow-carousel__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--ds-neutral-200);
+  color: var(--ds-text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.coverflow-carousel__btn:hover {
+  background: var(--ds-neutral-300);
+}
+
+.stack-carousel {
+  margin: 1.5rem 0;
+}
+.stack-carousel__viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+.stack-carousel__card {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  margin: 0;
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+  background: var(--ds-bg-tertiary);
+}
+.stack-carousel__card:active {
+  cursor: grabbing;
+}
+.stack-carousel__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.stack-carousel__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.4rem 0.75rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.stack-carousel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.stack-carousel__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--ds-neutral-200);
+  color: var(--ds-text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.stack-carousel__btn:hover {
+  background: var(--ds-neutral-300);
+}
+
+}
