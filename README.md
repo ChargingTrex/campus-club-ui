@@ -108,6 +108,13 @@ npm run dev       # http://localhost:5173
 npm run build     # production build, output in dist/
 ```
 
+## Contributing
+
+Adding a new hero, fixing a bug, or improving the showcase? See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) — it covers the dev workflow, how
+heroes are expected to be built, and a real gotcha in `tokens.css`/
+`carousels.css` worth knowing before touching either file.
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Use it, modify it, sell it, build a whole
