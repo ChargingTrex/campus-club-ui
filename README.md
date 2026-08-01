@@ -25,6 +25,7 @@ how the whole set looks with your own school's palette before adopting it.
 | `ClubContact`, `contactIcons` | A prop-driven "how to reach us" card (email/Instagram/LinkedIn) |
 | `Book`, `Shelf` (`src/lib/primitives/`) | SVG book/shelf primitives, meant to sit inside your own `<svg>` |
 | `tokens.css` | The `--ds-*` design tokens every component above is built on, plus the `--club-accent` bridge that makes per-club/unified accent switching a one-variable swap |
+| `carousels.css` | Plain CSS (not Tailwind) styling for the three carousels above — required for them to render correctly, not optional |
 
 ## Install
 
@@ -50,6 +51,9 @@ npm install react react-dom framer-motion lucide-react
 ```jsx
 // Once, in your app's entry CSS, alongside Tailwind:
 import 'campus-club-ui/lib/tokens.css';
+// Only needed if you're using ImageCarousel/CoverflowCarousel/StackCarousel
+// — they're styled with plain CSS classes, not Tailwind utilities:
+import 'campus-club-ui/lib/carousels.css';
 ```
 
 ```jsx
