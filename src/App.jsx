@@ -6,6 +6,7 @@ import { HeroGallery, HeroUsageSnippet } from './showcase/HeroGallery';
 import { CarouselGallery } from './showcase/CarouselGallery';
 import { BookDemo, ClubContactDemo } from './showcase/PrimitiveDemos';
 import { CodeSnippet } from './showcase/CodeSnippet';
+import { FreshStartPilot } from './showcase/FreshStartPilot';
 import { CLUB_HEROES, FEST_HEROES, OTHER_HEROES } from './heroRegistry';
 
 const NAV = [
@@ -13,6 +14,7 @@ const NAV = [
   { id: 'theme-toggle', label: 'Theme Toggle' },
   { id: 'carousels', label: 'Carousels' },
   { id: 'primitives', label: 'Contact & Book' },
+  { id: 'fresh-start-pilot', label: 'Fresh Start Pilot' },
 ];
 
 function Nav() {
@@ -43,11 +45,11 @@ function Hero() {
     <div className="mx-auto max-w-6xl px-6 pb-8 pt-16 text-center">
       <h1
         className="font-bold"
-        style={{ fontFamily: 'var(--ds-font-display)', fontSize: 'var(--ds-font-size-5xl)', color: 'var(--ds-text)' }}
+        style={{ fontFamily: 'var(--ds-font-display)', fontSize: 'var(--ds-font-size-5xl)', color: 'var(--ds-text)', textWrap: 'balance' }}
       >
         campus-club-ui
       </h1>
-      <p className="mx-auto mt-4 max-w-2xl" style={{ color: 'var(--ds-text-secondary)' }}>
+      <p className="mx-auto mt-4 max-w-2xl" style={{ color: 'var(--ds-text-secondary)', textWrap: 'pretty' }}>
         23 animated club/fest hero components, 3 photo carousels, a
         contact-card and shelf primitive, and a light/auto/dark theme
         toggle — built for the Sai University Club &amp; Event Wiki, open
@@ -63,7 +65,7 @@ function Hero() {
 
 export default function App() {
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div style={{ minHeight: '100dvh' }}>
       <Nav />
       <Hero />
 
@@ -111,6 +113,14 @@ export default function App() {
           <ClubContactDemo />
           <BookDemo />
         </div>
+      </Section>
+
+      <Section
+        id="fresh-start-pilot"
+        title="Fresh Start Pilot"
+        description="Experimental — not part of the library. Three heroes (Astronomy, Fashion, Entrepreneurship) rebuilt from scratch under src/lib/clubs-fresh/, current vs. fresh side by side, to test whether a from-scratch pass reads as meaningfully better before committing to redoing all 23. Nothing under src/lib/clubs/ is touched."
+      >
+        <FreshStartPilot />
       </Section>
 
       <footer className="border-t py-8 text-center text-sm" style={{ borderColor: 'var(--ds-border)', color: 'var(--ds-text-tertiary)' }}>
