@@ -14,6 +14,12 @@
 //
 // Requires the Caveat font, already imported in custom.css:
 //   @import url('...family=Caveat:wght@600;700...');
+//
+// VERSE CYCLING. An optional `verses` array of `{ quote, attribution }` pairs
+// lets each click-to-replay advance to a different line instead of rewriting
+// the same sentence forever. The arrival play always shows the first verse;
+// a caller who passes only `quote`/`attribution` (or nothing at all) keeps
+// the original single-line behavior, no cycling.
 
 import React from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
@@ -23,12 +29,42 @@ import { useClubAccent } from '../useClubAccent';
 
 const INK_START = 14;   // where the writing begins
 
-export function LiteraryHero({
-  quote = 'In the quiet of words, the universe speaks.',
-  attribution = 'Opening dedication, Annual Poetry Slam',
-}) {
+const DEFAULT_VERSES = [
+  { quote: 'In the quiet of words, the universe speaks.', attribution: 'Opening dedication, Annual Poetry Slam' },
+  { quote: 'Ink remembers what the hour forgets.', attribution: 'Midnight Readings, Spring Circle' },
+  { quote: 'Every page is a door left open.', attribution: "Founders' Toast, Literary Club" },
+  { quote: 'We write to hear our own hearts argue.', attribution: 'Workshop Epigraph' },
+];
+
+export function LiteraryHero({ quote, attribution, verses }) {
+  // Resolve the active verse set: an explicit `verses` array if given and
+  // long enough to cycle, otherwise a single-item array built from the
+  // quote/attribution props (or their defaults) — this keeps the
+  // single-verse call sites working unchanged, with no cycling. Memoized so
+  // the replay effect below can list it as a real dependency instead of
+  // omitting it — without this, the fallback branch built a new array
+  // literal every render, which would either need an exhaustive-deps
+  // suppression or (worse) re-fire the write animation on unrelated
+  // re-renders if added to the effect's deps unmemoized.
+  const activeVerses = React.useMemo(
+    () =>
+      Array.isArray(verses) && verses.length >= 2
+        ? verses
+        : [
+            {
+              quote: quote ?? DEFAULT_VERSES[0].quote,
+              attribution: attribution ?? DEFAULT_VERSES[0].attribution,
+            },
+          ],
+    [verses, quote, attribution]
+  );
+
   const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
   const { accentStyle } = useClubAccent('literary-club');
+
+  const [verseIndex, setVerseIndex] = React.useState(0);
+  const { quote: activeQuote, attribution: activeAttribution } =
+    activeVerses[verseIndex % activeVerses.length];
 
   // The quote is a prop of arbitrary length, so the reveal width can't be a
   // fixed magic number — a longer quote (or a translation) would just get
@@ -42,7 +78,7 @@ export function LiteraryHero({
     if (textRef.current) {
       setTextWidth(textRef.current.getBBox().width);
     }
-  }, [quote]);
+  }, [activeQuote]);
 
   const inkEnd = INK_START + textWidth + 6;
   const viewW = inkEnd + 20;
@@ -60,6 +96,7 @@ export function LiteraryHero({
 
   React.useEffect(() => {
     if (isReplaying) {
+      setVerseIndex((i) => (i + 1) % activeVerses.length);
       // Deliberate replay — rewind to blank and rewrite the whole line.
       progress.set(0);
       const controls = animate(progress, 1, { duration: 2.6, ease: 'easeInOut' });
@@ -73,7 +110,7 @@ export function LiteraryHero({
     // half-written, which looks like a bug rather than a pause.
     const controls = animate(progress, 1, { duration: 0.45, ease: 'easeOut' });
     return controls.stop;
-  }, [isPlaying, isReplaying, progress]);
+  }, [isPlaying, isReplaying, progress, activeVerses]);
 
   // Unique mask id per instance — two of these on one page would otherwise
   // share a mask and one would render blank.
@@ -100,7 +137,7 @@ export function LiteraryHero({
           viewBox={`0 -22 ${viewW} 92`}
           className="h-24 w-full max-w-lg"
           role="img"
-          aria-label={quote}
+          aria-label={activeQuote}
         >
           <defs>
             <mask id={maskId}>
@@ -122,7 +159,7 @@ export function LiteraryHero({
               fontWeight: 600,
             }}
           >
-            {quote}
+            {activeQuote}
           </text>
 
           {/* Quill — a real Feather icon rather than a hand-rolled path. The
@@ -145,7 +182,7 @@ export function LiteraryHero({
         </svg>
 
         <p className="mt-1 text-xs uppercase tracking-widest text-amber-800 dark:text-amber-200">
-          {attribution}
+          {activeAttribution}
         </p>
       </div>
     </div>
