@@ -1,6 +1,6 @@
 # 002 — MartialArtsHero: pronounced V-shaped break + flying shards
 
-- **Status**: TODO
+- **Status**: DONE (2026-08-08, executed directly — the dispatched executor agent hit a session limit before making any changes)
 - **Commit**: feeb562
 - **Severity**: MEDIUM
 - **Category**: Physicality & origin / Missed opportunities

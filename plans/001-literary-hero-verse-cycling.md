@@ -1,6 +1,6 @@
 # 001 — LiteraryHero: cycle through multiple verses on replay
 
-- **Status**: TODO
+- **Status**: DONE (2026-08-08; one deviation — `activeVerses` memoized with `useMemo` and included in the replay effect's deps, rather than omitted with an accepted lint warning as originally specified — see commit 9a64407)
 - **Commit**: feeb562
 - **Severity**: MEDIUM
 - **Category**: Missed opportunities

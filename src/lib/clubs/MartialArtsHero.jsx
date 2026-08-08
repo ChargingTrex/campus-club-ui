@@ -55,10 +55,10 @@ export function MartialArtsHero() {
             animate={state}
             style={{ transformBox: 'fill-box', transformOrigin: 'left center' }}
             variants={{
-              rested: { rotate: 14, y: 6, opacity: 0.9 },
+              rested: { rotate: 34, y: 10, opacity: 0.9 },
               playing: {
-                rotate: [0, 0, 14],
-                y: [0, 0, 6],
+                rotate: [0, 0, 34],
+                y: [0, 0, 10],
                 transition: { duration: 1.4, times: [0, 0.5, 0.72], ease: 'easeOut' },
               },
             }}
@@ -75,10 +75,10 @@ export function MartialArtsHero() {
             animate={state}
             style={{ transformBox: 'fill-box', transformOrigin: 'right center' }}
             variants={{
-              rested: { rotate: -14, y: 6, opacity: 0.9 },
+              rested: { rotate: -34, y: 10, opacity: 0.9 },
               playing: {
-                rotate: [0, 0, -14],
-                y: [0, 0, 6],
+                rotate: [0, 0, -34],
+                y: [0, 0, 10],
                 transition: { duration: 1.4, times: [0, 0.5, 0.72], ease: 'easeOut' },
               },
             }}
@@ -106,6 +106,72 @@ export function MartialArtsHero() {
             <path d="M 80,58 L 90,50" />
             <path d="M 80,58 L 66,58" />
             <path d="M 80,58 L 94,58" />
+          </motion.g>
+
+          {/* Shard fragments — physical debris breaking off at impact, distinct from
+              the abstract burst above. Each shard is hand-placed with its own
+              trajectory (not randomized) so the spray is deliberate, not noisy. */}
+          <motion.g fill={accent.dark} initial="rested" animate={state}>
+            {/* Shard A — up-left */}
+            <motion.path
+              d="M -3,-2 L 3,-1 L 0,3 Z"
+              variants={{
+                rested: { opacity: 0, scale: 0.6, x: 80, y: 66, rotate: 0 },
+                playing: {
+                  opacity: [0, 0, 1, 1, 0],
+                  scale: [0.6, 0.6, 1, 0.9, 0.8],
+                  x: [80, 80, 69, 62, 58],
+                  y: [66, 66, 53, 44, 38],
+                  rotate: [0, 0, 84, 140, 168],
+                  transition: { duration: 1.4, times: [0, 0.48, 0.56, 0.72, 0.9], ease: 'easeOut' },
+                },
+              }}
+            />
+            {/* Shard B — up-right */}
+            <motion.path
+              d="M -3,-2 L 3,-1 L 0,3 Z"
+              variants={{
+                rested: { opacity: 0, scale: 0.6, x: 80, y: 66, rotate: 0 },
+                playing: {
+                  opacity: [0, 0, 1, 1, 0],
+                  scale: [0.6, 0.6, 1, 0.9, 0.8],
+                  x: [80, 80, 92, 100, 106],
+                  y: [66, 66, 55, 48, 44],
+                  rotate: [0, 0, -66, -110, -132],
+                  transition: { duration: 1.4, times: [0, 0.48, 0.56, 0.72, 0.9], ease: 'easeOut' },
+                },
+              }}
+            />
+            {/* Shard C — down-left, falls past the board line */}
+            <motion.path
+              d="M -3,-2 L 3,-1 L 0,3 Z"
+              variants={{
+                rested: { opacity: 0, scale: 0.6, x: 80, y: 66, rotate: 0 },
+                playing: {
+                  opacity: [0, 0, 1, 1, 0],
+                  scale: [0.6, 0.6, 1, 0.85, 0.7],
+                  x: [80, 80, 66, 56, 50],
+                  y: [66, 66, 74, 84, 96],
+                  rotate: [0, 0, 120, 200, 250],
+                  transition: { duration: 1.4, times: [0, 0.48, 0.56, 0.72, 0.9], ease: 'easeOut' },
+                },
+              }}
+            />
+            {/* Shard D — down-right, falls past the board line */}
+            <motion.path
+              d="M -3,-2 L 3,-1 L 0,3 Z"
+              variants={{
+                rested: { opacity: 0, scale: 0.6, x: 80, y: 66, rotate: 0 },
+                playing: {
+                  opacity: [0, 0, 1, 1, 0],
+                  scale: [0.6, 0.6, 1, 0.85, 0.7],
+                  x: [80, 80, 94, 104, 112],
+                  y: [66, 66, 72, 80, 90],
+                  rotate: [0, 0, -96, -160, -198],
+                  transition: { duration: 1.4, times: [0, 0.48, 0.56, 0.72, 0.9], ease: 'easeOut' },
+                },
+              }}
+            />
           </motion.g>
         </svg>
 
