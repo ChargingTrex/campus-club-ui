@@ -71,7 +71,7 @@ export function ArchivesHero({
   return (
     <div
       {...hoverProps}
-      className="relative my-6 w-full overflow-hidden rounded-2xl border border-solid border-stone-700/25 bg-stone-100/70 px-8 py-6 shadow-inner dark:border-stone-600/20 dark:bg-stone-950/50"
+      className="relative my-6 w-full cursor-pointer overflow-hidden rounded-2xl border border-solid border-stone-700/25 bg-stone-100/70 px-8 py-6 shadow-inner transition-shadow duration-150 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2 dark:border-stone-600/20 dark:bg-stone-950/50"
     >
       <div className="flex items-center justify-between gap-6">
         <div className="z-10">
@@ -114,13 +114,21 @@ export function ArchivesHero({
                   playing: pull
                     ? {
                         // Out, hold, back. The hold is what sells it as
-                        // "being read" rather than "wobbling".
+                        // "being read" rather than "wobbling". Out and back
+                        // are deliberately asymmetric (480ms / 400ms, not a
+                        // mirrored 50/50 split) — the pull is the deliberate
+                        // beat, the return is the system settling, and it
+                        // should read slightly snappier than the pull that
+                        // drew attention in the first place.
                         y: [0, -14, -14, 0],
                         transition: {
                           duration: 1.6,
                           delay: pull.at,
-                          times: [0, 0.28, 0.72, 1],
-                          ease: 'easeInOut',
+                          times: [0, 0.3, 0.75, 1],
+                          // Strong ease-in-out for on-screen movement — the
+                          // built-in `'easeInOut'` this replaced is too weak
+                          // for a deliberate, watched motion like this one.
+                          ease: [0.77, 0, 0.175, 1],
                         },
                       }
                     : { y: 0 },
@@ -157,7 +165,12 @@ export function ArchivesHero({
                         transition: {
                           duration: 1.6,
                           delay: pull.at,
-                          times: [0, 0.3, 0.7, 1],
+                          // Kept just inside the spine's own out (0.3) and
+                          // return (0.75) marks above, so the label appears
+                          // once the spine has cleared its neighbours and
+                          // fades just before it starts sliding back.
+                          times: [0, 0.32, 0.72, 1],
+                          ease: [0.77, 0, 0.175, 1],
                         },
                       },
                     }}
