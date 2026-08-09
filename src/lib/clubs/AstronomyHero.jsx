@@ -57,7 +57,7 @@ export function AstronomyHero() {
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 flex h-48 w-full items-center justify-between overflow-hidden rounded-2xl bg-slate-950 p-8 text-white shadow-xl"
+      className="relative my-6 flex h-48 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl bg-slate-950 p-8 text-white shadow-xl transition-shadow duration-150 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
     >
       <div className="z-10">
         {/* This card's background is a fixed dark navy regardless of site

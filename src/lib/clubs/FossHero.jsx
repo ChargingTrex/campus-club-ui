@@ -55,7 +55,7 @@ export function FossHero() {
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 flex h-48 w-full items-center justify-between overflow-hidden rounded-2xl border border-solid border-sky-800/40 bg-slate-900 p-8 text-white shadow-xl"
+      className="relative my-6 flex h-48 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl border border-solid border-sky-800/40 bg-slate-900 p-8 text-white shadow-xl transition-shadow duration-150 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
     >
       <div className="z-10 max-w-[48%]">
         <h1 className="font-mono text-3xl font-bold" style={{ color: accent.dark }}>

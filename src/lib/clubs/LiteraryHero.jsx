@@ -120,7 +120,7 @@ export function LiteraryHero({ quote, attribution, verses }) {
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 w-full overflow-hidden rounded-2xl border border-solid border-amber-800/25 bg-amber-50/60 p-8 shadow-sm dark:border-amber-700/25 dark:bg-amber-950/20"
+      className="relative my-6 w-full cursor-pointer overflow-hidden rounded-2xl border border-solid border-amber-800/25 bg-amber-50/60 p-8 shadow-sm transition-shadow duration-150 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2 dark:border-amber-700/25 dark:bg-amber-950/20"
     >
       <h1 className="font-serif text-3xl font-bold" style={{ color: 'var(--club-accent)' }}>
         Literary Club

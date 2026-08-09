@@ -36,7 +36,7 @@ export function LibraryHero({
   return (
     <div
       {...hoverProps}
-      className="relative my-6 w-full overflow-hidden rounded-2xl border border-solid border-amber-800/20 bg-amber-50/50 px-8 py-6 shadow-inner dark:border-amber-700/20 dark:bg-slate-900/60"
+      className="relative my-6 w-full cursor-pointer overflow-hidden rounded-2xl border border-solid border-amber-800/20 bg-amber-50/50 px-8 py-6 shadow-inner transition-shadow duration-150 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2 dark:border-amber-700/20 dark:bg-slate-900/60"
     >
       <div className="flex items-center justify-between gap-6">
         <div className="z-10">

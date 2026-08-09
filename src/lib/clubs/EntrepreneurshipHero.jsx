@@ -31,7 +31,7 @@ export function EntrepreneurshipHero() {
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 flex h-48 w-full items-center justify-between overflow-hidden rounded-2xl bg-slate-900 p-8 text-white shadow-xl"
+      className="relative my-6 flex h-48 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl bg-slate-900 p-8 text-white shadow-xl transition-shadow duration-150 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
     >
       <div className="z-10">
         {/* Card is a fixed dark slate regardless of site theme, so this needs
@@ -50,7 +50,7 @@ export function EntrepreneurshipHero() {
             Both sit in the same spot; opacity crossfades them. */}
         <motion.div
           className="absolute left-2 top-6"
-          style={{ color: 'var(--club-accent)' }}
+          style={{ color: accent.dark }}
           initial="rested"
           animate={state}
           variants={{
@@ -71,7 +71,7 @@ export function EntrepreneurshipHero() {
             x="24"
             y="44"
             textAnchor="middle"
-            fill="var(--club-accent)"
+            fill={accent.dark}
             style={{ fontSize: 48, fontWeight: 800 }}
             initial="rested"
             animate={state}
@@ -105,7 +105,7 @@ export function EntrepreneurshipHero() {
           <motion.path
             d={PLOT_PATH}
             fill="none"
-            stroke="var(--club-accent)"
+            stroke={accent.dark}
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -126,7 +126,7 @@ export function EntrepreneurshipHero() {
             cx={POINTS[POINTS.length - 1][0]}
             cy={POINTS[POINTS.length - 1][1]}
             r="4"
-            fill="var(--club-accent)"
+            fill={accent.dark}
             initial="rested"
             animate={state}
             variants={{

@@ -47,7 +47,7 @@ export function GardeningHero() {
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 flex h-48 w-full items-center justify-between overflow-hidden rounded-2xl border border-solid border-emerald-800/25 bg-emerald-50/50 p-8 shadow-md dark:border-emerald-700/25 dark:bg-emerald-950/25"
+      className="relative my-6 flex h-48 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl border border-solid border-emerald-800/25 bg-emerald-50/50 p-8 shadow-md transition-shadow duration-150 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2 dark:border-emerald-700/25 dark:bg-emerald-950/25"
     >
       <div className="z-10">
         <h1 className="text-3xl font-bold" style={{ color: 'var(--club-accent)' }}>

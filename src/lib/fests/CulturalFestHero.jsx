@@ -58,7 +58,7 @@ export function CulturalFestHero({ title = 'MoSAIc', tagline = 'The heartbeat of
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 flex h-52 w-full items-center justify-between overflow-hidden rounded-2xl border border-solid border-fuchsia-800/50 bg-fuchsia-950 px-10 shadow-xl"
+      className="relative my-6 flex h-52 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl border border-solid border-fuchsia-800/50 bg-fuchsia-950 px-10 shadow-xl transition-shadow duration-150 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
     >
       {/* Ambient blurred blobs */}
       <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-pink-500/20 blur-3xl" />

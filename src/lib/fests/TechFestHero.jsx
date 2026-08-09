@@ -92,7 +92,7 @@ export function TechFestHero({
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 w-full overflow-hidden rounded-2xl border border-solid border-emerald-900/50 bg-slate-950 shadow-xl"
+      className="relative my-6 w-full cursor-pointer overflow-hidden rounded-2xl border border-solid border-emerald-900/50 bg-slate-950 shadow-xl transition-shadow duration-150 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
     >
       {/* Window chrome */}
       <div className="flex items-center gap-2 border-b border-solid border-emerald-500/20 bg-slate-900/80 px-4 py-2.5 font-mono">

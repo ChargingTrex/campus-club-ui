@@ -60,7 +60,7 @@ export function ScienceHero() {
     <div
       {...hoverProps}
       style={accentStyle}
-      className="relative my-6 flex h-48 w-full items-center justify-between overflow-hidden rounded-2xl bg-cyan-950 p-8 text-white shadow-xl"
+      className="relative my-6 flex h-48 w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl bg-cyan-950 p-8 text-white shadow-xl transition-shadow duration-150 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
     >
       <div className="z-10">
         <h1 className="text-3xl font-extrabold" style={{ color: accent.dark }}>
