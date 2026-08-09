@@ -49,10 +49,21 @@
   background: rgba(0, 0, 0, 0.55);
   color: #fff;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, scale 0.1s ease;
 }
 .image-carousel__nav:hover {
   background: rgba(0, 0, 0, 0.75);
+}
+.image-carousel__nav:active {
+  scale: 0.96;
+}
+/* Lighter -300 step, not the -500 used by every other focus ring in this
+   file: this button sits directly on a photo (via a semi-opaque black
+   pill), not on a page/surface background, so it needs a ring that reads
+   against arbitrary image content rather than matching the site palette. */
+.image-carousel__nav:focus-visible {
+  outline: 2px solid var(--ds-primary-300);
+  outline-offset: 2px;
 }
 .image-carousel__nav--prev {
   left: 0.75rem;
@@ -74,6 +85,7 @@
   margin-top: 0.75rem;
 }
 .image-carousel__dot {
+  position: relative;
   width: 0.5rem;
   height: 0.5rem;
   padding: 0;
@@ -82,6 +94,23 @@
   background: var(--ds-neutral-400);
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
+}
+/* Invisible hit-area extension: the visible dot stays 8px so the row of
+   dots doesn't get more cramped. Asymmetric on purpose — dots only have
+   neighbors left/right (8px gap, 16px center-to-center), so a uniform
+   -16px inset would make adjacent dots' hit areas overlap each other,
+   which is worse than the tiny target it's meant to fix. Capped at -4px
+   horizontally (16px hit width, exactly touching the next dot's, never
+   overlapping); -16px vertically is free since nothing else sits above
+   or below this row. */
+.image-carousel__dot::after {
+  content: '';
+  position: absolute;
+  inset: -16px -4px;
+}
+.image-carousel__dot:focus-visible {
+  outline: 2px solid var(--ds-primary-500);
+  outline-offset: 3px;
 }
 .image-carousel__dot--active {
   background: var(--ds-primary-500);
@@ -144,10 +173,17 @@
   background: var(--ds-neutral-200);
   color: var(--ds-text);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, scale 0.1s ease;
 }
 .coverflow-carousel__btn:hover {
   background: var(--ds-neutral-300);
+}
+.coverflow-carousel__btn:active {
+  scale: 0.96;
+}
+.coverflow-carousel__btn:focus-visible {
+  outline: 2px solid var(--ds-primary-500);
+  outline-offset: 2px;
 }
 
 .stack-carousel {
@@ -208,10 +244,17 @@
   background: var(--ds-neutral-200);
   color: var(--ds-text);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, scale 0.1s ease;
 }
 .stack-carousel__btn:hover {
   background: var(--ds-neutral-300);
+}
+.stack-carousel__btn:active {
+  scale: 0.96;
+}
+.stack-carousel__btn:focus-visible {
+  outline: 2px solid var(--ds-primary-500);
+  outline-offset: 2px;
 }
 
 }

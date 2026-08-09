@@ -43,11 +43,11 @@ function Hero() {
     <div className="mx-auto max-w-6xl px-6 pb-8 pt-16 text-center">
       <h1
         className="font-bold"
-        style={{ fontFamily: 'var(--ds-font-display)', fontSize: 'var(--ds-font-size-5xl)', color: 'var(--ds-text)' }}
+        style={{ fontFamily: 'var(--ds-font-display)', fontSize: 'var(--ds-font-size-5xl)', color: 'var(--ds-text)', textWrap: 'balance' }}
       >
         campus-club-ui
       </h1>
-      <p className="mx-auto mt-4 max-w-2xl" style={{ color: 'var(--ds-text-secondary)' }}>
+      <p className="mx-auto mt-4 max-w-2xl" style={{ color: 'var(--ds-text-secondary)', textWrap: 'pretty' }}>
         23 animated club/fest hero components, 3 photo carousels, a
         contact-card and shelf primitive, and a light/auto/dark theme
         toggle — built for the Sai University Club &amp; Event Wiki, open
@@ -63,7 +63,7 @@ function Hero() {
 
 export default function App() {
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div style={{ minHeight: '100dvh' }}>
       <Nav />
       <Hero />
 

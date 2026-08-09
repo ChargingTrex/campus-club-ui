@@ -22,7 +22,7 @@ export function BookDemo() {
         <button
           type="button"
           onClick={() => setKey((k) => k + 1)}
-          className="flex items-center gap-1 rounded border px-2 py-1 text-xs"
+          className="flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-xs transition-[scale,border-color] hover:border-[var(--ds-border-strong)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
           style={{ borderColor: 'var(--ds-border)', color: 'var(--ds-text-secondary)' }}
         >
           <RotateCcw className="h-3 w-3" /> Replay

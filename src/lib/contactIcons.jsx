@@ -41,6 +41,7 @@ export function ContactLink({ icon: Icon, href, children }) {
     >
       <Icon className="h-5 w-5 flex-shrink-0" style={{ color: 'var(--club-accent)' }} aria-hidden="true" />
       <span>{children}</span>
+      {!isMailto && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
 }

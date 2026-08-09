@@ -127,6 +127,22 @@ export function useIntroMotion({ scrollThreshold = 24, playOnVisible = false } =
     setIsClickPlaying((was) => !was);
   }, []);
 
+  const handleKeyDown = useCallback(
+    (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      // A bare div with onClick is invisible to keyboard users otherwise —
+      // no default focusability, no Enter/Space activation. This restores
+      // that without `role="button"`: several heroes (Music, the fests)
+      // render a real nested <button> for audio, and a button-inside-a-
+      // button is invalid ARIA that browsers handle inconsistently. Plain
+      // keyboard operability without the role is the safe subset that
+      // never conflicts with a hero's own interactive children.
+      event.preventDefault();
+      toggleClickPlaying();
+    },
+    [toggleClickPlaying]
+  );
+
   // Spread onto the hero's outer element. Kept the name `hoverProps` even
   // though it's click-driven now, so every hero's existing
   // `<div {...hoverProps}>` keeps working unchanged. `ref` rides along the
@@ -135,9 +151,12 @@ export function useIntroMotion({ scrollThreshold = 24, playOnVisible = false } =
   const hoverProps = useMemo(
     () => ({
       onClick: toggleClickPlaying,
+      onKeyDown: handleKeyDown,
+      tabIndex: 0,
+      'aria-label': 'Replay animation',
       ...(playOnVisible ? {ref: containerRef} : {}),
     }),
-    [toggleClickPlaying, playOnVisible]
+    [toggleClickPlaying, handleKeyDown, playOnVisible]
   );
 
   return {

@@ -81,7 +81,7 @@ export function ColorSchemeCustomizer() {
       <button
         type="button"
         onClick={reset}
-        className="ml-auto flex items-center gap-1 rounded border px-3 py-1.5 text-sm"
+        className="ml-auto flex cursor-pointer items-center gap-1 rounded border px-3 py-1.5 text-sm transition-[scale,border-color] hover:border-[var(--ds-border-strong)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
         style={{ borderColor: 'var(--ds-border)', color: 'var(--ds-text-secondary)' }}
       >
         <RotateCcw className="h-3.5 w-3.5" /> Reset
