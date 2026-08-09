@@ -13,7 +13,13 @@ import { CodeSnippet } from './CodeSnippet';
 // smaller) whole gets clipped by a same-aspect-ratio outer box.
 const SOURCE_WIDTH = 560;
 const SOURCE_HEIGHT = 224; // matches the ~192px content height most heroes render at, plus this card's own p-4 padding
-const SCALE = 0.75;
+// 0.62 -> a ~349px card. Paired with gap-4 (not gap-6) below on the
+// container — at gap-6 (24px) there's only ~8px of slack left at this
+// scale before 3-across overflows the page's max-w-6xl content width
+// (1104px); gap-4 (16px) buys back enough room for a bit more headroom.
+// Do the arithmetic again (3 * (SOURCE_WIDTH * SCALE + ~2px border) +
+// 2 * gap <= 1104) before pushing this higher, rather than eyeballing it.
+const SCALE = 0.62;
 
 function HeroCard({ name, Component }) {
   return (
@@ -42,7 +48,7 @@ function HeroCard({ name, Component }) {
 
 export function HeroGallery({ heroes }) {
   return (
-    <div className="flex flex-wrap gap-6">
+    <div className="flex flex-wrap gap-4">
       {heroes.map(({ slug, name, Component }) => (
         <HeroCard key={slug} slug={slug} name={name} Component={Component} />
       ))}
