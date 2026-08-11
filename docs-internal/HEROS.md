@@ -519,47 +519,46 @@ A peace sign draws itself, centered and alone.
   as flickering, not resolve.
 
 ### Sports Society — `SportsHero.jsx`
-A continuous cycle through three sports: a foot kicks a football in, it
-becomes a cricket ball right as it knocks the stumps over, a shuttlecock
-flies the same lane and off, the stage resets, and it repeats.
+A kicked football arcs across the frame, becomes a cricket ball right as it
+knocks over the stumps, becomes a pickleball, and lands as a shuttlecock —
+one lane, four sports, with a beat of stillness between each handoff.
 
-- **Decision — continuous cycling, not build-once-and-hold.** Deliberately
-  joins Science's orbiting electrons and Turingites' Game of Life as the
-  exceptions to this library's usual play-once rule: a kick that happens
-  once and freezes doesn't say "this society plays multiple sports" nearly
-  as well as watching the relay actually repeat. It still obeys the shared
-  scroll-stops-it rule — the loop only runs while `isPlaying` — and its
-  rested state parks the scene at a deliberate empty-stage frame (leg
-  relaxed, stumps standing, nothing airborne), not a random freeze.
 - **Decision — the multi-sport range (headlined by the University Premier
-  League) as one relay per lap, not separate vignettes.** One lane that
-  keeps changing identity reads as "this society does several things,"
-  which side-by-side mini-scenes wouldn't.
-- **Mechanism — true shape-morphing between a circle, a seamed ball, and a
-  feathered cone isn't practical as one continuous SVG path.** Instead one
-  parent group owns the real, continuous `x`/`y` flight for one lap —
-  including flat dwell segments (repeated `x`/`y` values) at the stumps, so
-  each stage visibly lands before the next begins — and independent
+  League) as one relay, not four separate vignettes.** A single lane that
+  keeps changing identity reads as "this society does a lot of things,"
+  which four side-by-side mini-scenes wouldn't.
+- **Decision — sequential beats, not one continuous blur.** Each handoff
+  gets a flat DWELL segment (the traveling group's `x`/`y` hold still for a
+  stretch) before the next leg of the journey starts, so the football
+  visibly arrives and sits at the stumps before the smash, the cricket ball
+  visibly sits at the fallen wicket before hopping on, and so on — four
+  readable events landing in turn, not a smear.
+- **Mechanism — true shape-morphing between a circle, a perforated ball, and
+  a feathered cone isn't practical as one continuous SVG path.** Instead one
+  parent group owns the real, continuous `x`/`y` flight (kick → arc →
+  dwell → impact → dwell → hop → dwell → soft drop) and four independent
   children ride inside it, each popping in exactly as the last fades out at
-  its own checkpoint. Same class of decision as Literary's font-mask over a
-  literal traced stroke — the implementable trick over the literal
-  simulation.
-- **Decision — the stumps actually fall, then reset.** The cricket beat
-  isn't just a ball recoloring; the far stump topples and both bails pop
-  off on the same impact beat the ball changes identity, then everything
-  stands itself back up in a dedicated reset window before the next lap —
-  a real dismissal rather than a color swap standing in for one, repeatable
-  every cycle.
-- **Fixed detail — matching start/end keyframe values across the loop.**
-  Every looped element's first and last values are the same (leg's wind-up
-  angle, stumps upright, nothing airborne), so `repeat: Infinity` cuts
-  cleanly back to the start instead of visibly snapping partway through a
-  motion.
+  its own checkpoint. The flight is one unbroken path; only the costume
+  swaps. Same class of decision as Literary's font-mask over a literal
+  traced stroke — the implementable trick over the literal simulation.
+- **Decision — the stumps actually fall.** The cricket beat isn't just a
+  ball recoloring; the far (rightmost) stump topples — rotating AWAY from
+  its neighbors — and both bails pop off on the same impact beat the ball
+  changes identity, a real dismissal rather than a color swap standing in
+  for one. (An earlier version had the *middle* stump fall in-plane, which
+  swings its top clean across the other two and reads as a crossed "H"
+  rather than a knocked-over wicket — caught from a screenshot, not
+  eyeballed in code.)
 - **Fixed non-accent ball colors:** football white/black, cricket ball red,
-  shuttlecock white feathers/cork — each one's real-world color, not the
-  club accent, because the color is the identifying feature of which sport
-  it currently is (caveats §10, §13 category). The leg and the stumps it's
-  aimed at do carry the accent.
+  pickleball perforated lime, shuttlecock white feathers/cork — each one's
+  real-world color, not the club accent, because the color is the
+  identifying feature of which sport it currently is (caveats §10, §13
+  category). The leg and the stumps it's aimed at do carry the accent.
+- Builds once and holds on the landed shuttlecock, with its own small
+  settle bounce distinct from the balls' harder arrivals — the point is a
+  journey that arrives somewhere, not a loop. (A continuously-looping,
+  3-beat version — joining Science/Turingites as a loop exception — was
+  tried and reverted; this build-once relay is the current version.)
 
 ---
 
