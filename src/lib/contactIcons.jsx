@@ -36,7 +36,7 @@ export function ContactLink({ icon: Icon, href, children }) {
     <a
       href={href}
       {...(!isMailto && { target: '_blank', rel: 'noopener noreferrer' })}
-      className="flex items-center gap-3 no-underline hover:no-underline"
+      className="flex items-center gap-3 rounded no-underline transition-colors hover:text-[var(--club-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--club-accent)] focus-visible:ring-offset-2"
       style={{ color: 'var(--ds-text)' }}
     >
       <Icon className="h-5 w-5 flex-shrink-0" style={{ color: 'var(--club-accent)' }} aria-hidden="true" />

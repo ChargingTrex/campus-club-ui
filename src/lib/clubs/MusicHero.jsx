@@ -74,7 +74,7 @@ export function MusicHero({ audioSrc }) {
           <>
             <button
               onClick={toggleAudio}
-              className="mt-3 inline-flex items-center gap-2 rounded-full border border-solid border-neutral-700 px-3 py-1.5 text-xs font-medium text-neutral-300 transition-colors hover:border-neutral-500 hover:text-white"
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-solid border-neutral-700 px-3 py-1.5 text-xs font-medium text-neutral-300 transition-[color,border-color,scale] hover:border-neutral-500 hover:text-white active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
               aria-label={isAudioPlaying ? 'Stop the sample' : 'Play a short sample'}
             >
               {isAudioPlaying ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}

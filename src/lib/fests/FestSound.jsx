@@ -35,7 +35,7 @@ export function FestSound({ audioSrc, label = 'Play theme', className = '' }) {
     <>
       <button
         onClick={toggle}
-        className={`inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white ${className}`}
+        className={`inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur-sm transition-[color,border-color,scale] hover:border-white/50 hover:text-white active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 ${className}`}
         aria-label={playing ? 'Stop the audio' : label}
       >
         {playing ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}

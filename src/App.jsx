@@ -27,7 +27,12 @@ function Nav() {
         </span>
         <nav className="hidden gap-6 text-sm sm:flex">
           {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} style={{ color: 'var(--ds-text-secondary)' }}>
+            <a
+              key={n.id}
+              href={`#${n.id}`}
+              className="rounded transition-colors hover:text-[var(--ds-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
+              style={{ color: 'var(--ds-text-secondary)' }}
+            >
               {n.label}
             </a>
           ))}
@@ -115,7 +120,11 @@ export default function App() {
 
       <footer className="border-t py-8 text-center text-sm" style={{ borderColor: 'var(--ds-border)', color: 'var(--ds-text-tertiary)' }}>
         MIT licensed —{' '}
-        <a href="https://github.com/ChargingTrex/campus-club-ui" style={{ color: 'var(--ds-primary-500)' }}>
+        <a
+          href="https://github.com/ChargingTrex/campus-club-ui"
+          className="rounded transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2"
+          style={{ color: 'var(--ds-primary-500)' }}
+        >
           source on GitHub
         </a>
       </footer>
