@@ -1,6 +1,6 @@
 # campus-club-ui
 
-23 animated club/fest hero components, 3 photo carousels, a contact-card and
+26 animated club/fest hero components, 3 photo carousels, a contact-card and
 shelf primitive, and a light/auto/dark theme toggle — originally built for
 the [Sai University Club & Event Wiki](https://github.com/ChargingTrex/collage-wiki-SAIU),
 pulled out into their own MIT-licensed repo so any college or university
@@ -14,7 +14,7 @@ how the whole set looks with your own school's palette before adopting it.
 
 | Component | What it is |
 |---|---|
-| 18 club heroes (`src/lib/clubs/`) | One animated hero per club archetype (Astronomy, Art, Dance, Gaming, Music, …), each built around that club's actual activity rather than a generic spinning icon |
+| 21 club heroes (`src/lib/clubs/`) | One animated hero per club archetype (Astronomy, Art, Chess, Dance, Gaming, Music, Pugwash, Sports, …), each built around that club's actual activity rather than a generic spinning icon |
 | 3 fest heroes (`src/lib/fests/`) | Larger event heroes (`CulturalFestHero`, `GeneralFestHero`, `TechFestHero`), with optional click-to-play audio via `FestSound` |
 | `LibraryHero`, `ArchivesHero` | Two more standalone heroes, built on the `Book`/`Shelf` primitive |
 | `useIntroMotion` | The shared playback rule every hero uses: animate once on load, go still on scroll/click/key, replay on click, full `prefers-reduced-motion` support, and an off-screen `IntersectionObserver` pause so heroes stop animating when scrolled out of view |

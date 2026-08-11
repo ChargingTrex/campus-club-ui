@@ -53,7 +53,7 @@ function Hero() {
         campus-club-ui
       </h1>
       <p className="mx-auto mt-4 max-w-2xl" style={{ color: 'var(--ds-text-secondary)', textWrap: 'pretty' }}>
-        23 animated club/fest hero components, 3 photo carousels, a
+        26 animated club/fest hero components, 3 photo carousels, a
         contact-card and shelf primitive, and a light/auto/dark theme
         toggle — built for the Sai University Club &amp; Event Wiki, open
         sourced under MIT so any college running a similar site can drop
@@ -75,7 +75,7 @@ export default function App() {
       <Section
         id="heroes"
         title="Hero components"
-        description="18 club heroes + 3 fest heroes + Library + Archives = 23 total. Each plays its intro once on load, goes still on scroll/click/key, and replays on click — for real, click one below."
+        description="21 club heroes + 3 fest heroes + Library + Archives = 26 total. Each plays its intro once on load, goes still on scroll/click/key, and replays on click — for real, click one below."
       >
         <HeroUsageSnippet />
         <div className="mt-6">

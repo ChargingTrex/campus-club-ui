@@ -7,6 +7,52 @@ require digging through commit history.
 
 ---
 
+## 2026-08-11 — Three new club heroes: Chess, Pugwash, Sports
+
+**Base commit**: `63c0019`. Adds `ChessHero.jsx`, `PugwashHero.jsx`, and
+`SportsHero.jsx` under `src/lib/clubs/`, wired into `heroRegistry.js` and
+`clubAccents.js` (Slate/Olive/Gold), with counts updated in `App.jsx` and
+`README.md` (18 → 21 club heroes, 23 → 26 total). `docs-internal/HEROS.md`
+gained matching entries for all three, in the same voice/detail level as
+the original 18.
+
+- **Chess Club** — a real short game: a pawn opens, a knight travels a true
+  two-segment L to capture an enemy pawn, then delivers check and the king
+  topples. **Caught and fixed a real bug during review**: the king's first
+  placement was a (2,2) offset from the knight's landing square, which is a
+  diagonal jump, not a legal knight move (valid offsets are (1,2)/(2,1))
+  — so the "check" wasn't actually check. Verified by computing the offset
+  directly rather than eyeballing the board; moved the king to a genuine
+  (1,2) relationship.
+- **Sports Society** — went through two structurally different designs
+  before landing on the current one. First built as a one-shot, build-once
+  relay through four sports (football → cricket → pickleball → shuttlecock)
+  using a single traveling group with crossfading children. Rebuilt at the
+  requester's direction into a **continuously looping** 3-beat cycle
+  (football kick → cricket-ball stump hit → shuttlecock flight → stage
+  resets → repeats), dropping pickleball — joining Science's orbiting
+  electrons and Turingites' Game of Life as this library's third
+  continuous-loop exception to the usual play-once-and-hold rule. Along the
+  way, fixed a real visual bug: the knocked-over stump was rotating through
+  its two neighbors and reading as a crossed "H"; switched which stump
+  falls (and which direction) so it topples clear of the others.
+- **Pugwash Society** — also iterated twice on request. First paired the
+  peace sign with a mushroom cloud (grounded in the club's real namesake:
+  the Pugwash Conferences on Science and World Affairs were founded in 1957
+  specifically to campaign against nuclear weapons); the first cloud
+  version read as a tree, so it was rebuilt with a flared base ring, rising
+  "smoke" rays, and an overhanging cap to match a reference mushroom-cloud
+  pictogram. Removed entirely at the requester's final direction — the
+  hero is now just the peace sign, centered and drawing itself alone.
+- **Verification**: no `chromium-cli` or Playwright config existed in this
+  repo, so each round of changes was checked with a throwaway Playwright
+  script (headless Chromium, 3x `deviceScaleFactor` for legibility,
+  `console --errors` equivalent via a `pageerror`/`console` listener) run
+  from a temp file outside the repo, deleted after each check — not
+  committed, not a permanent addition to the dev workflow.
+
+---
+
 ## 2026-08-11 — Full showcase UX critique (`impeccable critique`)
 
 **Base commit**: `63c0019`. No code changed yet — this is a decision log for

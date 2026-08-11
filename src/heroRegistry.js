@@ -1,11 +1,12 @@
 // Showcase-only manifest: which club slug (for useClubAccent) each hero
-// pairs with, so the gallery can render all 23 without repeating this by
+// pairs with, so the gallery can render all 26 without repeating this by
 // hand in JSX. Not part of the library itself — consumers importing from
 // src/lib don't need this file.
 
 import { AnimalWelfareHero } from './lib/clubs/AnimalWelfareHero';
 import { ArtHero } from './lib/clubs/ArtHero';
 import { AstronomyHero } from './lib/clubs/AstronomyHero';
+import { ChessHero } from './lib/clubs/ChessHero';
 import { DanceHero } from './lib/clubs/DanceHero';
 import { EntrepreneurshipHero } from './lib/clubs/EntrepreneurshipHero';
 import { FashionHero } from './lib/clubs/FashionHero';
@@ -18,7 +19,9 @@ import { MartialArtsHero } from './lib/clubs/MartialArtsHero';
 import { MusicHero } from './lib/clubs/MusicHero';
 import { OratoryHero } from './lib/clubs/OratoryHero';
 import { PhotographyHero } from './lib/clubs/PhotographyHero';
+import { PugwashHero } from './lib/clubs/PugwashHero';
 import { ScienceHero } from './lib/clubs/ScienceHero';
+import { SportsHero } from './lib/clubs/SportsHero';
 import { TheatreHero } from './lib/clubs/TheatreHero';
 import { TuringitesHero } from './lib/clubs/TuringitesHero';
 import { CulturalFestHero } from './lib/fests/CulturalFestHero';
@@ -31,6 +34,7 @@ export const CLUB_HEROES = [
   { slug: 'animal-welfare-society', name: 'Animal Welfare Society', Component: AnimalWelfareHero },
   { slug: 'art-club', name: 'Art Club', Component: ArtHero },
   { slug: 'astronomy-club', name: 'Astronomy Club', Component: AstronomyHero },
+  { slug: 'chess-club', name: 'Chess Club', Component: ChessHero },
   { slug: 'dance-club', name: 'Dance Club', Component: DanceHero },
   { slug: 'entrepreneurship-club', name: 'Entrepreneurship Club', Component: EntrepreneurshipHero },
   { slug: 'fashion-club', name: 'Fashion Club', Component: FashionHero },
@@ -43,7 +47,9 @@ export const CLUB_HEROES = [
   { slug: 'music-club', name: 'Music Club', Component: MusicHero },
   { slug: 'oratory-club', name: 'Oratory Club', Component: OratoryHero },
   { slug: 'photography-club', name: 'Photography Club', Component: PhotographyHero },
+  { slug: 'pugwash-society', name: 'Pugwash Society', Component: PugwashHero },
   { slug: 'science-society', name: 'Science Society', Component: ScienceHero },
+  { slug: 'sports-society', name: 'Sports Society', Component: SportsHero },
   { slug: 'theatre-club', name: 'Theatre Club', Component: TheatreHero },
   { slug: 'turingites-computer-science-society', name: 'Turingites CS Society', Component: TuringitesHero },
 ];

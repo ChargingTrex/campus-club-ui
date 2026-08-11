@@ -17,6 +17,7 @@ export const CLUB_ACCENTS = {
   'animal-welfare-society':            { light: '#B45309', dark: '#FBBF24', name: 'Amber' },
   'art-club':                          { light: '#A21CAF', dark: '#E879F9', name: 'Fuchsia' },
   'astronomy-club':                    { light: '#4338CA', dark: '#A5B4FC', name: 'Indigo' },
+  'chess-club':                        { light: '#334155', dark: '#CBD5E1', name: 'Slate' },
   'dance-club':                        { light: '#BE123C', dark: '#FB7185', name: 'Rose' },
   'entrepreneurship-club':             { light: '#047857', dark: '#6EE7B7', name: 'Emerald' },
   'fashion-club':                      { light: '#9D174D', dark: '#F9A8D4', name: 'Pink' },
@@ -29,7 +30,9 @@ export const CLUB_ACCENTS = {
   'music-club':                        { light: '#C2410C', dark: '#FDBA74', name: 'Orange' },
   'oratory-club':                      { light: '#1D4ED8', dark: '#93C5FD', name: 'Blue' },
   'photography-club':                  { light: '#0E7490', dark: '#67E8F9', name: 'Cyan' },
+  'pugwash-society':                   { light: '#3F6212', dark: '#BEF264', name: 'Olive' },
   'science-society':                   { light: '#0F766E', dark: '#5EEAD4', name: 'Teal' },
+  'sports-society':                    { light: '#A16207', dark: '#FDE047', name: 'Gold' },
   'theatre-club':                      { light: '#7E22CE', dark: '#D8B4FE', name: 'Purple' },
   'turingites-computer-science-society': { light: '#15803D', dark: '#4ADE80', name: 'Terminal' },
 };
