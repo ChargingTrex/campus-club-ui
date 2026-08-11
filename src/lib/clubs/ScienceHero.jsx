@@ -53,7 +53,7 @@ const ellipsePath = (rx, ry, rotateDeg) => {
 };
 
 export function ScienceHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('science-society');
 
   return (

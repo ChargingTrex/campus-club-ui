@@ -49,7 +49,7 @@ const CONSTELLATION_PATH = STARS.map((s, i) =>
 const STAR_COLOR = '#FDE047';
 
 export function AstronomyHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('astronomy-club');
   const state = isPlaying ? 'playing' : 'rested';
 

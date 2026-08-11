@@ -66,7 +66,7 @@ function step(grid) {
 }
 
 export function TuringitesHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('turingites-computer-science-society');
 
   const [grid, setGrid] = React.useState(() => makeGrid(SEED));

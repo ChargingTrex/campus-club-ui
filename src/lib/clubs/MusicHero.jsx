@@ -35,7 +35,7 @@ const MAX_H = 46;
 const CENTER_Y = 60;
 
 export function MusicHero({ audioSrc }) {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('music-club');
   const state = isPlaying ? 'playing' : 'rested';
 

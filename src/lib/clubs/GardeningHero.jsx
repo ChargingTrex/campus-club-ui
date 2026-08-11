@@ -39,7 +39,7 @@ const LEAVES = [
 ];
 
 export function GardeningHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accentStyle } = useClubAccent('gardening-club');
   const state = isPlaying ? 'playing' : 'rested';
 

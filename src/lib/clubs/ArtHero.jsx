@@ -27,7 +27,7 @@ const STROKE_BODY =
   'C 60,56 40,58 6,64 Z';
 
 export function ArtHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('art-club');
   const clipId = React.useId();
 

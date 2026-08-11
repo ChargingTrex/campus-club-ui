@@ -17,7 +17,7 @@ import { useClubAccent } from '../useClubAccent';
 const RINGS = [0, 0.9]; // emission offsets, seconds
 
 export function OratoryHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('oratory-club');
 
   return (

@@ -32,7 +32,7 @@ const FRAME_ART = [
 ];
 
 export function FilmSocietyHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('film-society');
 
   // Intermittent pull-down: advance one frame, hold, advance again.

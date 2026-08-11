@@ -38,7 +38,7 @@ const BRANCH_OUT  = `M 48,${MAIN_Y} C 66,${MAIN_Y} 70,${BRANCH_Y} 88,${BRANCH_Y}
 const BRANCH_BACK = `M 152,${BRANCH_Y} C 176,${BRANCH_Y} 178,${MAIN_Y} 196,${MAIN_Y}`;
 
 export function FossHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('foss-club');
   const state = isPlaying ? 'playing' : 'rested';
 

@@ -34,7 +34,7 @@ const CX = 78;
 const CY = 65;
 
 export function PhotographyHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('photography-club');
   const state = isPlaying ? 'playing' : 'rested';
 

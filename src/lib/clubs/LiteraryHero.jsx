@@ -59,7 +59,7 @@ export function LiteraryHero({ quote, attribution, verses }) {
     [verses, quote, attribution]
   );
 
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accentStyle } = useClubAccent('literary-club');
 
   const [verseIndex, setVerseIndex] = React.useState(0);

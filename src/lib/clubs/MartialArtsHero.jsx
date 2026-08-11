@@ -19,7 +19,7 @@ import { useIntroMotion } from '../useIntroMotion';
 import { useClubAccent } from '../useClubAccent';
 
 export function MartialArtsHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('martial-arts-club');
   const state = isPlaying ? 'playing' : 'rested';
 

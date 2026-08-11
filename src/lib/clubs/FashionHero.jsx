@@ -49,7 +49,7 @@ const SUIT_LAPEL = 'M 96,20 L 102,32 L 108,20';
 const SUIT_PLACKET = 'M 102,20 C 102,36 102,52 102,68';
 
 export function FashionHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('fashion-club');
   const state = isPlaying ? 'playing' : 'rested';
 

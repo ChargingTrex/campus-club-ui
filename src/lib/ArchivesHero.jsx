@@ -63,7 +63,7 @@ export function ArchivesHero({
   title = 'Event Archives',
   subtitle = 'Four hundred events. Every one still here.',
 }) {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const state = isPlaying ? 'playing' : 'rested';
 
   const pullFor = (i) => PULLS.find((p) => p.index === i);

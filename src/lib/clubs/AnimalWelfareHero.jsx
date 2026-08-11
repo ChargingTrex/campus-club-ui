@@ -39,7 +39,7 @@ function Paw({ color }) {
 }
 
 export function AnimalWelfareHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('animal-welfare-society');
   const state = isPlaying ? 'playing' : 'rested';
 

@@ -51,7 +51,7 @@ function Ghost({ x, delay, tone, isPlaying }) {
 }
 
 export function GamingHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('gaming-club');
 
   return (

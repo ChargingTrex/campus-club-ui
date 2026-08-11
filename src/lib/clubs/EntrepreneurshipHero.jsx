@@ -23,7 +23,7 @@ const POINTS = [
 const PLOT_PATH = POINTS.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]},${p[1]}`).join(' ');
 
 export function EntrepreneurshipHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('entrepreneurship-club');
   const state = isPlaying ? 'playing' : 'rested';
 

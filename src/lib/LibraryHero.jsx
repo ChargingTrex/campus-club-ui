@@ -31,7 +31,7 @@ export function LibraryHero({
   title = 'Student Voices',
   subtitle = 'Writing, projects, and reflections — published by students, for themselves.',
 }) {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
 
   return (
     <div

@@ -33,7 +33,7 @@ const MAX_H = 64;
 const FLOOR_Y = 74;
 
 export function DanceHero() {
-  const { isPlaying, isReplaying, hoverProps } = useIntroMotion();
+  const { isPlaying, isReplaying, hoverProps } = useIntroMotion({ playOnVisible: true });
   const { accent, accentStyle } = useClubAccent('dance-club');
   const state = isPlaying ? 'playing' : 'rested';
 
