@@ -21,7 +21,7 @@ import { ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 import { useCarouselAutoplay } from './useCarouselAutoplay';
 
 export function CoverflowCarousel({ images, className = '', autoplay = false, autoplayInterval = 4000 }) {
-  const {index, go, isPlaying, togglePlaying, reducedMotion, hoverProps} = useCarouselAutoplay(
+  const {index, setIndex, go, isPlaying, togglePlaying, reducedMotion, hoverProps} = useCarouselAutoplay(
     images?.length ?? 0,
     {autoplay, interval: autoplayInterval}
   );
@@ -84,6 +84,21 @@ export function CoverflowCarousel({ images, className = '', autoplay = false, au
           <button type="button" className="coverflow-carousel__btn" onClick={() => go(1)} aria-label="Next image">
             <ChevronRight />
           </button>
+        </div>
+      )}
+
+      {images.length > 1 && (
+        <div className="image-carousel__dots">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`image-carousel__dot ${i === index ? 'image-carousel__dot--active' : ''}`}
+              onClick={() => setIndex(i)}
+              aria-label={`Go to image ${i + 1} of ${images.length}`}
+              aria-current={i === index}
+            />
+          ))}
         </div>
       )}
     </div>
