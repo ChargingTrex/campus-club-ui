@@ -36,10 +36,23 @@ showcase (`npm run dev`) and checking `npm run build` succeeds.
 
 - **New club/fest hero**: add it under `src/lib/clubs/` or `src/lib/fests/`,
   following an existing one as a template. It should:
-  - Call `useIntroMotion()` itself and spread `hoverProps` onto its root
-    element — don't reinvent play/pause/replay logic per hero.
+  - Call `useIntroMotion({ playOnVisible: true })` and spread `hoverProps`
+    onto its root element — don't reinvent play/pause/replay logic per hero.
+    `playOnVisible: true` is the standard call now (every hero uses it as of
+    2026-08-11) — without it, the intro plays at mount regardless of where
+    the hero actually sits on the page, which on the showcase's Heroes
+    section meant intros finished off-screen before anyone scrolled down to
+    see them.
   - Call `useClubAccent('your-club-slug')` if it has a per-club accent, and
     add that slug to `CLUB_ACCENTS` in `clubAccents.js`.
+  - Give the outer div click affordance: `cursor-pointer`, a `hover:` shadow
+    one step up from whatever shadow the card uses at rest (not a copy-
+    pasted fixed value — check the card's own rest-state shadow first), and
+    `focus-visible:outline-none focus-visible:ring-2
+    focus-visible:ring-[var(--ds-primary-500)] focus-visible:ring-offset-2`
+    (or `ring-white` if your card's background fails 3:1 contrast against
+    that — check before shipping, don't assume). `ArchivesHero.jsx`'s outer
+    `className` is the exemplar to copy.
   - Render at its natural width — **don't** design a hero assuming it'll
     live in a narrow container. Heroes are built assuming ~560px+; the
     showcase scales them down to fit a grid card via CSS transform
@@ -94,6 +107,12 @@ isn't an empty string before considering a CSS change done.
 3. `npm run lint` — fix anything it flags.
 4. If you added/changed a component, update its row in `README.md`'s
    component table.
+5. If you added a new hero, confirm it's actually in `CLUB_HEROES` /
+   `FEST_HEROES` / `OTHER_HEROES` in `src/heroRegistry.js` — importing the
+   component there isn't enough by itself; a hero only shows up in the
+   showcase gallery once it's in one of those three arrays too. `npm run
+   lint` will flag the leftover import as unused if you forget, which is
+   your signal something's still wired half-way.
 
 ## License
 
